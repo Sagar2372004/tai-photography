@@ -1,0 +1,54 @@
+.tp-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+}
+
+.tp-cursor-ring {
+  position: fixed;
+  top: -17px;
+  left: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.58);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.22s var(--ease-luxury),
+    height 0.22s var(--ease-luxury),
+    top 0.22s var(--ease-luxury),
+    left 0.22s var(--ease-luxury),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    opacity 0.25s ease;
+  will-change: transform;
+}
+
+.tp-cursor-ring.is-active {
+  width: 48px;
+  height: 48px;
+  top: -24px;
+  left: -24px;
+  border-color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.tp-cursor-dot {
+  position: fixed;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background-color 0.2s ease;
+  will-change: transform;
+}
+
+.tp-cursor-dot.is-active {
+  background: var(--gold-light);
+}

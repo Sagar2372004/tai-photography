@@ -1,0 +1,250 @@
+.tp-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+  align-items: start;
+}
+
+.tp-contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tp-contact__cards {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.tp-contact__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.05rem;
+  padding: 1.25rem 1.4rem;
+  background: linear-gradient(180deg, #181818 0%, #131313 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.tp-contact__card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.tp-contact__card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: var(--gold-subtle);
+  color: var(--gold-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tp-contact__card-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.25rem;
+}
+
+.tp-contact__card-value {
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+a.tp-contact__card-value:hover {
+  color: var(--gold-light);
+}
+
+.tp-contact__card-sub {
+  margin-top: 0.28rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.tp-contact__phone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tp-contact__phone-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.tp-contact__wa-chip {
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold);
+  background: var(--gold-subtle);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tp-contact__wa-chip:hover {
+  background: var(--gold-primary);
+  color: #080808;
+}
+
+.tp-contact__whatsapp-box {
+  padding: 1.75rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(212, 175, 55, 0.14), transparent 55%),
+    linear-gradient(145deg, rgba(212, 175, 55, 0.08), rgba(20, 20, 20, 0.98));
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+}
+
+.tp-contact__whatsapp-box h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--gold-light);
+}
+
+.tp-contact__whatsapp-box p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.72;
+  margin-bottom: 1.35rem;
+}
+
+.tp-contact__card-grow {
+  flex: 1;
+}
+
+.tp-contact__instant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Booking Form */
+.tp-contact__form {
+  padding: clamp(1.85rem, 3.8vw, 2.75rem);
+  background: linear-gradient(180deg, #191919 0%, #131313 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.tp-form__header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  color: var(--text-primary);
+}
+
+.tp-form__header p {
+  margin-top: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.tp-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tp-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tp-form__field label {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.tp-form__field input,
+.tp-form__field select,
+.tp-form__field textarea {
+  width: 100%;
+  padding: 0.9rem 1.05rem;
+  background: #0d0d0d;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.tp-form__field select option {
+  background: #111111;
+  color: #ffffff;
+}
+
+.tp-form__field input::placeholder,
+.tp-form__field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.tp-form__field input:focus,
+.tp-form__field select:focus,
+.tp-form__field textarea:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+}
+
+.tp-form__field input[aria-invalid='true'] {
+  border-color: #e06c75;
+}
+
+.tp-form__error {
+  font-size: 0.78rem;
+  color: #f28b92;
+}
+
+.tp-form__status {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-gold);
+  background: var(--gold-subtle);
+  font-size: 0.84rem;
+  color: var(--gold-light);
+}
+
+.tp-form__submit {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 1024px) {
+  .tp-contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .tp-form__field input,
+  .tp-form__field select,
+  .tp-form__field textarea {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .tp-form__row {
+    grid-template-columns: 1fr;
+  }
+}

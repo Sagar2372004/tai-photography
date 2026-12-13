@@ -1,0 +1,20 @@
+/* Shared responsive breakpoint helpers */
+@media (max-width: 1024px) {
+  :root {
+    --navbar-height: 74px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --navbar-height: 68px;
+    --section-pad-y: 4rem;
+  }
+}
+
+@media (max-width: 430px) {
+  :root {
+    --section-pad-x: 1.1rem;
+    --section-pad-y: 3.5rem;
+  }
+}

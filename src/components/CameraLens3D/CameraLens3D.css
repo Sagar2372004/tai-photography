@@ -1,0 +1,280 @@
+.tp-lens-stage {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+
+.tp-lens-rig {
+  position: relative;
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  animation: lensFloat3D 10s ease-in-out infinite;
+}
+
+@keyframes lensFloat3D {
+  0%,
+  100% {
+    transform: rotateX(10deg) rotateY(-12deg) translateY(0);
+  }
+  50% {
+    transform: rotateX(5deg) rotateY(10deg) translateY(-8px);
+  }
+}
+
+.tp-lens-barrel {
+  position: absolute;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.tp-lens-barrel--outer {
+  inset: 0;
+  background: radial-gradient(circle at 32% 30%, #2b2b2b 0%, #101010 70%, #050505 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.78),
+    inset 0 2px 10px rgba(232, 213, 163, 0.16);
+  display: grid;
+  place-items: center;
+  transform: translateZ(10px);
+}
+
+.tp-lens-markings {
+  position: absolute;
+  top: 10px;
+  font-size: 0.5rem;
+  letter-spacing: 0.22em;
+  color: rgba(232, 213, 163, 0.78);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tp-lens-barrel--gold {
+  inset: 10%;
+  border: 2px dashed rgba(212, 175, 55, 0.55);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.14);
+  transform: translateZ(24px);
+  animation: lensRingSpin 36s linear infinite;
+}
+
+.tp-lens-barrel--mid {
+  inset: 16%;
+  background: linear-gradient(145deg, #1b1b1b, #0c0c0c);
+  border: 1px solid rgba(245, 240, 230, 0.14);
+  transform: translateZ(34px);
+}
+
+@keyframes lensRingSpin {
+  from {
+    transform: translateZ(24px) rotateZ(0deg);
+  }
+  to {
+    transform: translateZ(24px) rotateZ(360deg);
+  }
+}
+
+.tp-lens-glass {
+  position: relative;
+  width: 58%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(232, 213, 163, 0.45);
+  background: radial-gradient(
+    circle at 38% 35%,
+    rgba(212, 175, 55, 0.25) 0%,
+    rgba(30, 22, 12, 0.92) 48%,
+    #070707 100%
+  );
+  transform: translateZ(44px);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+}
+
+.tp-lens-blades {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  animation: aperturePulse 7s ease-in-out infinite;
+}
+
+.tp-lens-blade {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.72), rgba(232, 213, 163, 0.15));
+  transform-origin: left center;
+  transform: rotate(var(--blade-angle)) translateX(16px);
+}
+
+@keyframes aperturePulse {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(18deg) scale(0.9);
+  }
+}
+
+.tp-lens-core {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2b2112 0%, #050505 75%);
+  border: 1px solid rgba(212, 175, 55, 0.52);
+}
+
+.tp-lens-glint {
+  position: absolute;
+  top: 14%;
+  left: 18%;
+  width: 34%;
+  height: 18%;
+  border-radius: 50%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.34), transparent);
+  transform: rotate(-28deg);
+}
+
+/* Floating 3D Real Poster Photography Frames */
+.tp-float-frame {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.tp-float-frame__inner {
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+}
+
+.tp-float-frame--diamond .tp-float-frame__inner {
+  width: 98px;
+  height: 98px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.18), transparent 72%);
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.25));
+}
+
+.tp-float-frame--diamond img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tp-float-frame--card .tp-float-frame__inner {
+  width: 92px;
+  height: 118px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gold-primary);
+  background: #151515;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.78), 0 0 18px rgba(212, 175, 55, 0.16);
+}
+
+.tp-float-frame--card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.tp-float-frame__tag {
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold);
+  background: rgba(8, 8, 8, 0.9);
+  color: var(--gold-champagne);
+  font-size: 0.65rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tp-float-frame--top-left {
+  top: 2%;
+  left: 0;
+  animation: floatCardA 7s ease-in-out infinite;
+}
+
+.tp-float-frame--top-right {
+  top: 4%;
+  right: 2%;
+  animation: floatCardB 8s ease-in-out infinite;
+}
+
+.tp-float-frame--bottom-left {
+  bottom: 4%;
+  left: 2%;
+  animation: floatCardB 7.5s ease-in-out infinite;
+}
+
+.tp-float-frame--bottom-right {
+  bottom: 2%;
+  right: 0;
+  animation: floatCardA 8.5s ease-in-out infinite;
+}
+
+@keyframes floatCardA {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatCardB {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .tp-lens-stage {
+    width: min(100%, 340px);
+  }
+
+  .tp-float-frame--diamond .tp-float-frame__inner {
+    width: 78px;
+    height: 78px;
+  }
+
+  .tp-float-frame--card .tp-float-frame__inner {
+    width: 70px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tp-lens-stage {
+    width: min(100%, 290px);
+  }
+
+  .tp-lens-markings {
+    display: none;
+  }
+
+  .tp-float-frame--diamond .tp-float-frame__inner {
+    width: 68px;
+    height: 68px;
+  }
+
+  .tp-float-frame--card .tp-float-frame__inner {
+    width: 60px;
+    height: 78px;
+  }
+}

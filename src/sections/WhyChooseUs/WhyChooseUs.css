@@ -1,0 +1,94 @@
+.tp-why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.tp-why-card-wrap {
+  display: flex;
+}
+
+.tp-why-card-wrap > .tp-tilt-perspective {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.tp-why-card {
+  position: relative;
+  height: 100%;
+  padding: 2.1rem 1.85rem;
+  background: linear-gradient(180deg, #191919 0%, #131313 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transform-style: preserve-3d;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.tp-tilt-perspective:hover .tp-why-card {
+  border-color: var(--border-gold-strong);
+  box-shadow: var(--shadow-card), 0 0 28px rgba(212, 175, 55, 0.08);
+}
+
+.tp-why-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.45rem;
+}
+
+.tp-why-card__icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: var(--gold-subtle);
+  color: var(--gold-primary);
+  display: grid;
+  place-items: center;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.tp-why-card:hover .tp-why-card__icon {
+  transform: scale(1.06);
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.tp-why-card__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(212, 175, 55, 0.45);
+  transition: color var(--transition-fast);
+}
+
+.tp-why-card:hover .tp-why-card__num {
+  color: var(--gold-light);
+}
+
+.tp-why-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+}
+
+.tp-why-card__desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.72;
+}
+
+@media (max-width: 1024px) {
+  .tp-why__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tp-why__grid {
+    grid-template-columns: 1fr;
+  }
+}

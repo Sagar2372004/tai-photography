@@ -1,0 +1,59 @@
+.tp-tilt-perspective {
+  perspective: 1200px;
+}
+
+.tp-tilt-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tp-tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: screen;
+}
+
+.tp-tilt-perspective:hover .tp-tilt-glare {
+  opacity: 1;
+}
+
+/* Depth utility classes for inner card layers */
+.tp-depth-1 {
+  transform: translateZ(16px);
+}
+
+.tp-depth-2 {
+  transform: translateZ(28px);
+}
+
+.tp-depth-3 {
+  transform: translateZ(40px);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tp-tilt-perspective {
+    perspective: none;
+  }
+
+  .tp-tilt-surface {
+    transform: none !important;
+  }
+
+  .tp-tilt-glare {
+    display: none;
+  }
+
+  .tp-depth-1,
+  .tp-depth-2,
+  .tp-depth-3 {
+    transform: none;
+  }
+}

@@ -1,0 +1,72 @@
+.tp-cta {
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+}
+
+.tp-cta__banner {
+  position: relative;
+  text-align: center;
+  padding: clamp(3.25rem, 6.5vw, 5.25rem) clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 62%),
+    radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.06), transparent 55%),
+    linear-gradient(180deg, #161616 0%, #0b0b0b 100%);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+}
+
+.tp-cta__inner-border {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: calc(var(--radius-lg) - 4px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tp-cta__particles {
+  opacity: 0.75;
+}
+
+.tp-cta__eyebrow {
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 1rem;
+}
+
+.tp-cta__title {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  max-width: 740px;
+  margin-inline: auto;
+}
+
+.tp-cta__desc {
+  position: relative;
+  z-index: 3;
+  margin: 1.2rem auto 0;
+  max-width: 580px;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.78;
+}
+
+.tp-cta__actions {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.15rem;
+}

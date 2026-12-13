@@ -1,0 +1,74 @@
+:root {
+  /* Brand Colors — Black & Antique Gold Luxury Palette */
+  --bg-primary: #080808;
+  --bg-secondary: #101010;
+  --bg-charcoal: #151515;
+  --bg-card: #151515;
+  --bg-elevated: #1c1c1c;
+  --bg-glass: rgba(8, 8, 8, 0.84);
+
+  --gold-primary: #d4af37;
+  --gold-champagne: #e8d5a3;
+  --gold-light: #e8d5a3;
+  --gold-deep: #9e7c1f;
+  --gold-muted: rgba(212, 175, 55, 0.25);
+  --gold-subtle: rgba(212, 175, 55, 0.08);
+  --gold-gradient: linear-gradient(125deg, #e8d5a3 0%, #d4af37 50%, #a88220 100%);
+
+  --text-primary: #f5f0e6;
+  --text-ivory: #f5f0e6;
+  --text-secondary: #b8b8b8;
+  --text-muted: #7c7974;
+
+  --border-subtle: rgba(245, 240, 230, 0.08);
+  --border-gold: rgba(212, 175, 55, 0.28);
+  --border-gold-strong: rgba(232, 213, 163, 0.5);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', 'Noto Sans Devanagari', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cormorant Garamond', 'Noto Sans Devanagari', 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', 'Noto Sans Devanagari', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.55rem, 2.3vw, 2.05rem);
+  --text-3xl: clamp(2.1rem, 3.8vw, 3.15rem);
+  --text-hero: clamp(2.65rem, 5.75vw, 5.1rem);
+
+  /* Spacing & Layout */
+  --container-max: 1340px;
+  --section-pad-y: clamp(5rem, 8.5vw, 8rem);
+  --section-pad-x: clamp(1.25rem, 4vw, 3.25rem);
+  --navbar-height: 84px;
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-elevated: 0 34px 85px rgba(0, 0, 0, 0.78);
+  --shadow-gold: 0 14px 36px rgba(212, 175, 55, 0.2);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.28s var(--ease-luxury);
+  --transition-base: 0.48s var(--ease-luxury);
+  --transition-slow: 0.9s var(--ease-luxury);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-navbar: 60;
+  --z-floating: 75;
+  --z-drawer: 90;
+  --z-lightbox: 100;
+  --z-cursor: 110;
+  --z-loader: 120;
+}
