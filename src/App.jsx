@@ -11,9 +11,8 @@ import About from './sections/About/About';
 import Services from './sections/Services/Services';
 import Portfolio from './sections/Portfolio/Portfolio';
 
-const WhyChooseUs = lazy(() => import('./sections/WhyChooseUs/WhyChooseUs'));
+const VideoShowreel = lazy(() => import('./sections/VideoShowreel/VideoShowreel'));
 const Experience = lazy(() => import('./sections/Experience/Experience'));
-const Testimonials = lazy(() => import('./sections/Testimonials/Testimonials'));
 const FAQ = lazy(() => import('./sections/FAQ/FAQ'));
 const CTA = lazy(() => import('./sections/CTA/CTA'));
 const Contact = lazy(() => import('./sections/Contact/Contact'));
@@ -85,9 +84,8 @@ export default function App() {
           />
 
           <Suspense fallback={<div style={{ minHeight: '200px' }} aria-hidden="true" />}>
-            <WhyChooseUs />
+            <VideoShowreel />
             <Experience />
-            <Testimonials />
             <FAQ />
             <CTA />
             <Contact />

@@ -4,12 +4,12 @@ export const FAQS = [
     mr: {
       question: 'ताई फोटोग्राफीकडे फोटोशूट बुकिंग कसे करावे?',
       answer:
-        'तुम्ही थेट 7058901539 किंवा 7218901539 या नंबरवर फोन करू शकता, किंवा "WhatsApp वर बुकिंग करा" या बटणावर क्लिक करून तुमची तारीख व गावाचे नाव पाठवू शकता.',
+        'तुम्ही थेट 7218901539 किंवा 7058901539 या नंबरवर फोन करू शकता, किंवा "WhatsApp वर बुकिंग करा" या बटणावर क्लिक करून तुमची तारीख व गावाचे नाव पाठवू शकता.',
     },
     en: {
       question: 'How can I book a photoshoot with TAI Photography?',
       answer:
-        'You can call 7058901539 or 7218901539 directly, or click "Book on WhatsApp" and share your event date and location for instant confirmation.',
+        'You can call 7218901539 or 7058901539 directly, or click "Book on WhatsApp" and share your event date and location for instant confirmation.',
     },
   },
   {
@@ -69,12 +69,12 @@ export const FAQS = [
     mr: {
       question: 'फोटोग्राफी पॅकेज व खर्चाची माहिती कशी मिळेल?',
       answer:
-        'प्रत्येक कार्यक्रमाचे दिवस आणि गरज वेगळी असते. तुम्ही फक्त फोन करा (7058901539) किंवा WhatsApp वर मेसेज करा—आम्ही तुमच्या बजेटनुसार योग्य पॅकेजची माहिती देऊ.',
+        'प्रत्येक कार्यक्रमाचे दिवस आणि गरज वेगळी असते. तुम्ही फक्त फोन करा (7218901539) किंवा WhatsApp वर मेसेज करा—आम्ही तुमच्या बजेटनुसार योग्य पॅकेजची माहिती देऊ.',
     },
     en: {
       question: 'How can I get package and pricing details?',
       answer:
-        'Since every event has different coverage needs, call 7058901539 or message us on WhatsApp and we will share tailored package details right away.',
+        'Since every event has different coverage needs, call 7218901539 or message us on WhatsApp and we will share tailored package details right away.',
     },
   },
 ];

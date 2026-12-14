@@ -14,7 +14,6 @@ import {
   openWhatsAppChat,
   WHATSAPP_DEFAULT_MESSAGES,
   WHATSAPP_NUMBER,
-  WHATSAPP_SECONDARY_NUMBER,
 } from '../../utils/whatsapp';
 import { fadeUpVariants, VIEWPORT_ONCE } from '../../utils/animations';
 import './Contact.css';
@@ -142,23 +141,12 @@ export default function Contact() {
                     </div>
 
                     <div className="tp-contact__phone-row">
-                      <a href={STUDIO_INFO.phoneSecondaryHref} className="tp-contact__card-value">
+                      <span className="tp-contact__card-value">
                         {STUDIO_INFO.phoneSecondaryDisplay}
-                      </a>
-                      <a href={STUDIO_INFO.phoneSecondaryHref} className="tp-contact__wa-chip">
-                        {t.callText}
-                      </a>
-                      <a
-                        href={buildWhatsAppUrl(
-                          WHATSAPP_DEFAULT_MESSAGES[lang],
-                          WHATSAPP_SECONDARY_NUMBER
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="tp-contact__wa-chip"
-                      >
-                        {t.whatsappText}
-                      </a>
+                      </span>
+                      <span className="tp-contact__card-sub" style={{ marginTop: 0 }}>
+                        ({t.altTag})
+                      </span>
                     </div>
                   </div>
                 </div>

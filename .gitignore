@@ -37,3 +37,6 @@ desktop.ini
 *.njsproj
 *.sln
 *.sw?
+
+# Original uncompressed source video (backed up outside repo)
+public/nikhil & Achal eng.mp4

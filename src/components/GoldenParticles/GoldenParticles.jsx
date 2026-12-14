@@ -10,6 +10,7 @@ export default function GoldenParticles({
   density = 40,
   className = '',
   trackPointer = false,
+  lensFocusZone = false,
 }) {
   const canvasRef = useRef(null);
 
@@ -89,8 +90,16 @@ export default function GoldenParticles({
 
         for (let i = 0; i < particles.length; i += 1) {
           const p = particles[i];
-          p.y += p.speedY;
-          p.x += p.speedX;
+          let driftBoost = 1;
+          if (lensFocusZone) {
+            const dx = p.x - 0.36;
+            const dy = p.y;
+            if (dx * dx + dy * dy < 0.2) {
+              driftBoost = 1.75;
+            }
+          }
+          p.y += p.speedY * driftBoost;
+          p.x += p.speedX * driftBoost;
           p.phase += p.twinkleSpeed;
 
           if (p.y < -0.95) {
@@ -138,7 +147,7 @@ export default function GoldenParticles({
       observer?.disconnect();
       if (animId) window.cancelAnimationFrame(animId);
     };
-  }, [density, trackPointer]);
+  }, [density, trackPointer, lensFocusZone]);
 
   return <canvas ref={canvasRef} className={`tp-golden-particles ${className}`.trim()} aria-hidden="true" />;
 }

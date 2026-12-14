@@ -1,92 +1,64 @@
-import { motion } from 'framer-motion';
-import { Camera } from 'lucide-react';
-import BrandLogo from '../../components/BrandLogo/BrandLogo';
+import { motion, useReducedMotion } from 'framer-motion';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import Button from '../../components/Buttons/Button';
-import Tilt3D from '../../components/Tilt3D/Tilt3D';
 import { useLanguage } from '../../context/useLanguage';
 import { TRANSLATIONS } from '../../data/translations';
 import { buildWhatsAppUrl, WHATSAPP_DEFAULT_MESSAGES } from '../../utils/whatsapp';
-import {
-  fadeUpVariants,
-  imageRevealVariants,
-  VIEWPORT_ONCE,
-} from '../../utils/animations';
+import { LUXURY_EASE, VIEWPORT_ONCE } from '../../utils/animations';
 import './About.css';
 
 export default function About() {
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang].about;
+  const shouldReduceMotion = useReducedMotion();
   const enquiryHref = buildWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGES[lang]);
+
+  const photoMotionProps = shouldReduceMotion
+    ? { initial: false }
+    : {
+        initial: { opacity: 0, scale: 0.96 },
+        whileInView: { opacity: 1, scale: 1 },
+        viewport: VIEWPORT_ONCE,
+        transition: { duration: 0.85, ease: LUXURY_EASE },
+      };
+
+  const getTextMotionProps = (delay = 0) =>
+    shouldReduceMotion
+      ? { initial: false }
+      : {
+          initial: { opacity: 0, y: 22 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: VIEWPORT_ONCE,
+          transition: { duration: 0.7, delay, ease: LUXURY_EASE },
+        };
 
   return (
     <section id="about" className="section section--alt tp-about" aria-labelledby="about-heading">
       <div className="container tp-about__grid">
-        <motion.div
-          className="tp-about__media"
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          variants={imageRevealVariants}
-        >
-          <Tilt3D maxTilt={7} glareOpacity={0.18} scaleOnHover={1.018}>
-            <div className="tp-about__4d-aura" aria-hidden="true" />
-
-            <div className="tp-about__frame">
-              <div className="tp-about__img-clip">
-                <img
-                  src="/images/mr-bridal-modeling.webp"
-                  alt="ताई फोटोग्राफी — पारंपरिक मराठी वधू छायाचित्रण"
-                  className="tp-about__image"
-                  width={1000}
-                  height={1500}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="tp-about__frame-corner tp-depth-1" aria-hidden="true" />
-              <span className="tp-about__tick tp-about__tick--tl tp-depth-2" aria-hidden="true" />
-              <span className="tp-about__tick tp-about__tick--br tp-depth-2" aria-hidden="true" />
-
-              <div className="tp-about__logo-badge tp-depth-3">
-                <BrandLogo variant="mark" size="sm" />
-              </div>
-            </div>
-
-            {/* 4D Floating Multi-Depth Accent Frames */}
-            <div className="tp-about__float-mini tp-about__float-mini--tl tp-depth-3" aria-hidden="true">
+        <motion.figure className="tp-about__figure" {...photoMotionProps}>
+          <div className="tp-about__frame">
+            <div className="tp-about__img-clip">
               <img
-                src="/images/mr-haldi.webp"
-                alt=""
-                width={200}
-                height={133}
+                src="/images/mr-bridal-modeling.webp"
+                alt="ताई फोटोग्राफी — पारंपरिक मराठी वधू छायाचित्रण"
+                className="tp-about__image"
+                width={1000}
+                height={1500}
                 loading="lazy"
                 decoding="async"
               />
             </div>
+            <div className="tp-about__frame-corner" aria-hidden="true" />
+          </div>
 
-            <div className="tp-about__float-mini tp-about__float-mini--tr tp-depth-2" aria-hidden="true">
-              <img
-                src="/images/mr-saree-portrait.webp"
-                alt=""
-                width={160}
-                height={240}
-                loading="lazy"
-                decoding="async"
-              />
+          <figcaption className="tp-about__caption">
+            <span className="tp-about__caption-rule" aria-hidden="true" />
+            <div className="tp-about__caption-text">
+              <span className="tp-about__caption-name">{t.photographerName}</span>
+              <span className="tp-about__caption-role">{t.photographerRole}</span>
             </div>
-
-            <div className="tp-about__caption-card tp-depth-3">
-              <div className="tp-about__caption-icon" aria-hidden="true">
-                <Camera size={18} />
-              </div>
-              <div>
-                <p className="tp-about__caption-title">{t.photographerName}</p>
-                <p className="tp-about__caption-role">{t.photographerRole}</p>
-              </div>
-            </div>
-          </Tilt3D>
-        </motion.div>
+          </figcaption>
+        </motion.figure>
 
         <div className="tp-about__content">
           <SectionHeading
@@ -97,33 +69,28 @@ export default function About() {
             className="tp-about__heading"
           />
 
-          <motion.div
-            className="tp-about__copy"
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
-            <motion.p className="tp-about__lead" variants={fadeUpVariants} custom={0.05}>
+          <div className="tp-about__copy">
+            <motion.p className="tp-about__lead" {...getTextMotionProps(0.06)}>
               {t.intro}
             </motion.p>
 
-            <motion.p className="tp-about__placeholder-bio" variants={fadeUpVariants} custom={0.1}>
+            <motion.blockquote className="tp-about__quote" {...getTextMotionProps(0.14)}>
               {t.story}
-            </motion.p>
+            </motion.blockquote>
 
-            <motion.div className="tp-about__pillars" variants={fadeUpVariants} custom={0.16}>
+            <motion.ol className="tp-about__pillars" {...getTextMotionProps(0.22)}>
               {t.pillars.map((pillar) => (
-                <article key={pillar.title} className="tp-about__pillar">
+                <li key={pillar.title} className="tp-about__pillar">
                   <span className="tp-about__numeral" aria-hidden="true">
                     {pillar.numeral}
                   </span>
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.text}</p>
-                </article>
+                  <h3 className="tp-about__pillar-title">{pillar.title}</h3>
+                  <p className="tp-about__pillar-text">{pillar.text}</p>
+                </li>
               ))}
-            </motion.div>
+            </motion.ol>
 
-            <motion.dl className="tp-about__highlights" variants={fadeUpVariants} custom={0.22}>
+            <motion.dl className="tp-about__highlights" {...getTextMotionProps(0.3)}>
               {t.highlights.map((item) => (
                 <div key={item.label} className="tp-about__highlight-item">
                   <dt>{item.label}</dt>
@@ -132,12 +99,12 @@ export default function About() {
               ))}
             </motion.dl>
 
-            <motion.div className="tp-about__cta" variants={fadeUpVariants} custom={0.28}>
+            <motion.div className="tp-about__cta" {...getTextMotionProps(0.36)}>
               <Button href={enquiryHref} target="_blank" variant="outline" size="md">
                 {t.cta}
               </Button>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

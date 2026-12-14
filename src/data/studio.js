@@ -10,17 +10,16 @@ export const STUDIO_INFO = {
   ownerNameMarathi: 'गौरव पवार',
 
   // Actual Phone & WhatsApp Details
-  phonePrimary: '7058901539',
-  phonePrimaryDisplay: '7058901539',
-  phonePrimaryHref: 'tel:+917058901539',
+  phonePrimary: '7218901539',
+  phonePrimaryDisplay: '7218901539',
+  phonePrimaryHref: 'tel:+917218901539',
 
-  phoneSecondary: '7218901539',
-  phoneSecondaryDisplay: '7218901539',
-  phoneSecondaryHref: 'tel:+917218901539',
+  phoneSecondary: '7058901539',
+  phoneSecondaryDisplay: '7058901539',
 
   email: 'taiphotography03@gmail.com',
-  instagramHandle: 'tai_photography',
-  instagramUrl: 'https://www.instagram.com/tai_photography/',
+  instagramHandle: '_tai_photography_',
+  instagramUrl: 'https://www.instagram.com/_tai_photography_?evlk=NHRvaDU4ZzJhMG14',
 };
 
 /**
@@ -53,11 +52,11 @@ export const STUDIO_COMMITMENTS = [
     id: 'easy-booking',
     mr: {
       title: 'फोन व WhatsApp वर सोपे बुकिंग',
-      subtitle: 'गावातील व शहरातील ग्राहकांसाठी थेट 7058901539 किंवा 7218901539 वर संपर्क.',
+      subtitle: 'गावातील व शहरातील ग्राहकांसाठी थेट 7218901539 किंवा 7058901539 वर संपर्क.',
     },
     en: {
       title: 'Simple Phone & WhatsApp Booking',
-      subtitle: 'Direct booking on 7058901539 or 7218901539 with fast personal response.',
+      subtitle: 'Direct booking on 7218901539 or 7058901539 with fast personal response.',
     },
   },
   {

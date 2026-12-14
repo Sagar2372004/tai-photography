@@ -19,7 +19,6 @@ export default function Footer({ onReplayIntro }) {
     { href: '#about', label: nav.about },
     { href: '#services', label: nav.services },
     { href: '#portfolio', label: nav.portfolio },
-    { href: '#testimonials', label: nav.testimonials },
     { href: '#faq', label: lang === 'mr' ? 'प्रश्नोत्तरे' : 'FAQ' },
     { href: '#contact', label: nav.contact },
   ];
@@ -54,7 +53,7 @@ export default function Footer({ onReplayIntro }) {
               target="_blank"
               rel="noopener noreferrer"
               className="tp-footer__social-link"
-              aria-label="Instagram @tai_photography"
+              aria-label={`Instagram @${STUDIO_INFO.instagramHandle}`}
             >
               <InstagramIcon size={18} />
               <span>@{STUDIO_INFO.instagramHandle}</span>
@@ -116,10 +115,10 @@ export default function Footer({ onReplayIntro }) {
                 <a href={STUDIO_INFO.phonePrimaryHref} className="tp-footer__link">
                   {STUDIO_INFO.phonePrimaryDisplay}
                 </a>
-                <br />
-                <a href={STUDIO_INFO.phoneSecondaryHref} className="tp-footer__link">
+                <span>
+                  {' / '}
                   {STUDIO_INFO.phoneSecondaryDisplay}
-                </a>
+                </span>
               </div>
             </li>
             <li>

@@ -18,7 +18,7 @@ export const TRANSLATIONS = {
         'लग्न, प्री-वेडिंग, वाढदिवस, आउटडोअर, इनडोअर, मॉडेलिंग आणि सर्व घरगुती कार्यक्रमांचे सुंदर फोटो आम्ही खास आपल्यासाठी काढतो.',
       exploreBtn: 'फोटो गॅलरी पहा',
       whatsappBtn: 'WhatsApp वर बुकिंग करा',
-      callBtn: 'थेट फोन करा: 7058901539',
+      callBtn: 'थेट फोन करा: 7218901539',
       discipline1: '०१ · लग्न व प्री-वेडिंग',
       discipline2: '०२ · सर्व प्रकारचे फोटोशूट',
       scroll: 'खाली पहा',
@@ -51,7 +51,7 @@ export const TRANSLATIONS = {
       ],
       highlights: [
         { label: 'फोटोग्राफर', value: 'गौरव पवार' },
-        { label: 'संपर्क नंबर', value: '7058901539 / 7218901539' },
+        { label: 'संपर्क नंबर', value: '7218901539 / 7058901539' },
         { label: 'आमचे ब्रीद', value: 'सर्व प्रकारचे फोटोशूट' },
       ],
       cta: 'गौरव पवार यांच्याशी WhatsApp वर बोला',
@@ -78,6 +78,10 @@ export const TRANSLATIONS = {
       description:
         'साधी भाषा, वेळेवर सेवा, स्वच्छ एडिटिंग आणि प्रत्येक क्षणाची प्रामाणिक काळजी.',
     },
+    videoShowreel: {
+      eyebrow: 'व्हिडिओ',
+      title: 'ताई फोटोग्राफीची झलक',
+    },
     experience: {
       eyebrow: 'आमची कार्यपद्धती',
       title: 'प्रत्येक ग्राहकासाठी विश्वासू सेवा',
@@ -93,7 +97,7 @@ export const TRANSLATIONS = {
       honestBody:
         'लग्न, प्री-वेडिंग, वाढदिवस किंवा घरगुती कार्यक्रमातील फोटो तुम्हाला कसे वाटले? तुमचा खरा अभिप्राय तुम्ही आम्हाला WhatsApp वर पाठवू शकता किंवा Instagram वर आमचे ताजे फोटो पाहू शकता.',
       sendReviewBtn: 'WhatsApp वर अभिप्राय पाठवा',
-      instagramBtn: 'Instagram वर काम पहा (@tai_photography)',
+      instagramBtn: 'Instagram वर काम पहा (@_tai_photography_)',
     },
     faq: {
       eyebrow: 'नेहमी विचारले जाणारे प्रश्न',
@@ -102,9 +106,9 @@ export const TRANSLATIONS = {
         'फोटोशूट बुकिंग, तारीख आणि फोटो डिलिव्हरीबद्दल सर्व माहिती सोप्या मराठीत येथे दिली आहे.',
       conciergeTitle: 'अजून काही विचारायचे आहे का?',
       conciergeDesc:
-        'तुम्ही थेट 7058901539 वर फोन करू शकता किंवा WhatsApp वर मेसेज करून पॅकेज व तारखेची माहिती घेऊ शकता.',
+        'तुम्ही थेट 7218901539 वर फोन करू शकता किंवा WhatsApp वर मेसेज करून पॅकेज व तारखेची माहिती घेऊ शकता.',
       askWhatsappBtn: 'WhatsApp वर विचारा',
-      callNowBtn: 'थेट फोन करा: 7058901539',
+      callNowBtn: 'थेट फोन करा: 7218901539',
     },
     cta: {
       eyebrow: 'सोपे आणि थेट बुकिंग',
@@ -112,7 +116,7 @@ export const TRANSLATIONS = {
       description:
         'गावातील असो वा शहरातील कार्यक्रम — लग्न, प्री-वेडिंग, वाढदिवस किंवा कोणत्याही कार्यक्रमासाठी आजच संपर्क साधा.',
       whatsappBtn: 'WhatsApp वर बुकिंग करा',
-      callBtn: 'कॉल करा: 7058901539',
+      callBtn: 'कॉल करा: 7218901539',
     },
     contact: {
       eyebrow: 'संपर्क',
@@ -180,7 +184,7 @@ export const TRANSLATIONS = {
         'Click all types of pictures — weddings, pre-weddings, outdoor & indoor portraits, modeling photoshoots, birthdays, and family functions captured with timeless warmth.',
       exploreBtn: 'Explore Photo Gallery',
       whatsappBtn: 'Book on WhatsApp',
-      callBtn: 'Call Now: 7058901539',
+      callBtn: 'Call Now: 7218901539',
       discipline1: '01 · Weddings & Pre-Wedding',
       discipline2: '02 · Click All Types Of Pictures',
       scroll: 'Scroll',
@@ -213,7 +217,7 @@ export const TRANSLATIONS = {
       ],
       highlights: [
         { label: 'Photographer', value: 'Gaurav Pawar' },
-        { label: 'Phone / WhatsApp', value: '7058901539 / 7218901539' },
+        { label: 'Phone / WhatsApp', value: '7218901539 / 7058901539' },
         { label: 'Motto', value: 'Click All Types Of Pictures' },
       ],
       cta: 'Chat With Gaurav Pawar on WhatsApp',
@@ -240,6 +244,10 @@ export const TRANSLATIONS = {
       description:
         'Simple booking, honest communication, refined editing, and heartfelt attention to every frame.',
     },
+    videoShowreel: {
+      eyebrow: 'Video',
+      title: 'Glimpses of TAI Photography',
+    },
     experience: {
       eyebrow: 'Studio Standards',
       title: 'Built on Trust & Craftsmanship',
@@ -255,7 +263,7 @@ export const TRANSLATIONS = {
       honestBody:
         'We welcome honest feedback from couples and families we have photographed. Send your words directly on WhatsApp or follow our latest work on Instagram.',
       sendReviewBtn: 'Send Feedback on WhatsApp',
-      instagramBtn: 'View Work on Instagram (@tai_photography)',
+      instagramBtn: 'View Work on Instagram (@_tai_photography_)',
     },
     faq: {
       eyebrow: 'Frequently Asked Questions',
@@ -264,9 +272,9 @@ export const TRANSLATIONS = {
         'Simple answers regarding booking dates, outdoor/indoor shoots, photo editing, and direct phone or WhatsApp contact.',
       conciergeTitle: 'Need More Information?',
       conciergeDesc:
-        'Call 7058901539 or message us directly on WhatsApp for available dates and package details.',
+        'Call 7218901539 or message us directly on WhatsApp for available dates and package details.',
       askWhatsappBtn: 'Ask on WhatsApp',
-      callNowBtn: 'Call: 7058901539',
+      callNowBtn: 'Call: 7218901539',
     },
     cta: {
       eyebrow: 'Direct & Simple Booking',
@@ -274,7 +282,7 @@ export const TRANSLATIONS = {
       description:
         'Available for weddings, pre-weddings, birthdays, outdoor shoots, and functions across Maharashtra.',
       whatsappBtn: 'Book on WhatsApp',
-      callBtn: 'Call: 7058901539',
+      callBtn: 'Call: 7218901539',
     },
     contact: {
       eyebrow: 'Contact',

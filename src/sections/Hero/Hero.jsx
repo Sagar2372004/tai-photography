@@ -1,5 +1,12 @@
-import { useRef } from 'react';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ChevronDown, MessageCircle, Phone } from 'lucide-react';
 import Button from '../../components/Buttons/Button';
 import CameraLens3D from '../../components/CameraLens3D/CameraLens3D';
@@ -14,6 +21,7 @@ import './Hero.css';
 export default function Hero() {
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang].hero;
+  const prefersReduced = useReducedMotion();
 
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -23,6 +31,19 @@ export default function Hero() {
 
   const scrollMediaY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
+
+  const [canDesktopParallax, setCanDesktopParallax] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+    const update = () => setCanDesktopParallax(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -35,11 +56,7 @@ export default function Hero() {
   const cameraRotateX = useTransform(smoothY, [-1, 1], [1.2, -1.2]);
 
   const handleMouseMove = (event) => {
-    if (
-      typeof window === 'undefined' ||
-      !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (!canDesktopParallax || prefersReduced) {
       return;
     }
 
@@ -57,6 +74,8 @@ export default function Hero() {
     pointerY.set(0);
   };
 
+  const line1Words = t.titleLine1.split(' ');
+  const line2Words = t.titleLine2.split(' ');
   const whatsappUrl = buildWhatsAppUrl(WHATSAPP_DEFAULT_MESSAGES[lang]);
 
   return (
@@ -68,16 +87,20 @@ export default function Hero() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Layer 1: 3D Depth Photography Backdrop */}
+      {/* Layer 1: 3D Depth Photography Backdrop with Subtle Ken Burns Zoom */}
       <motion.div
         className="tp-hero__media"
-        style={{
-          y: scrollMediaY,
-          x: mediaShiftX,
-          translateY: mediaShiftY,
-          rotateX: cameraRotateX,
-          rotateY: cameraRotateY,
-        }}
+        style={
+          canDesktopParallax && !prefersReduced
+            ? {
+                y: scrollMediaY,
+                x: mediaShiftX,
+                translateY: mediaShiftY,
+                rotateX: cameraRotateX,
+                rotateY: cameraRotateY,
+              }
+            : { y: prefersReduced ? 0 : scrollMediaY }
+        }
         aria-hidden="true"
       >
         <motion.img
@@ -87,17 +110,22 @@ export default function Hero() {
           width={1200}
           height={798}
           fetchPriority="high"
-          initial={{ scale: 1.12, opacity: 0.35 }}
-          animate={{ scale: 1.03, opacity: 1 }}
-          transition={{ duration: 1.65, ease: LUXURY_EASE }}
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0.35 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, ease: LUXURY_EASE }}
         />
         <div className="tp-hero__overlay" />
         <div className="tp-hero__vignette" />
         <div className="tp-hero__light-beam" />
       </motion.div>
 
-      {/* Layer 2: Floating Golden Dust Particles */}
-      <GoldenParticles density={38} trackPointer className="tp-hero__particles" />
+      {/* Layer 2: Floating Golden Dust Particles (Accelerated Near Lens Zone) */}
+      <GoldenParticles
+        density={38}
+        trackPointer
+        lensFocusZone
+        className="tp-hero__particles"
+      />
 
       {/* Layer 3: Architectural Gold Frame */}
       <div className="tp-hero__frame" aria-hidden="true">
@@ -107,65 +135,99 @@ export default function Hero() {
         <span className="tp-hero__corner tp-hero__corner--br" />
       </div>
 
-      {/* Layer 4: Foreground Two-Column Editorial Copy + 3D Camera Lens & Real Frames */}
-      <motion.div className="container tp-hero__layout" style={{ opacity: contentOpacity }}>
+      {/* Layer 4: Foreground Two-Column Editorial Copy + 3D Camera Lens & Orbiting Frames */}
+      <motion.div
+        className="container tp-hero__layout"
+        style={{ opacity: prefersReduced ? 1 : contentOpacity }}
+      >
         <div className="tp-hero__copy">
           <motion.div
             className="tp-hero__eyebrow-wrap"
-            initial={{ opacity: 0, y: 16 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.16, ease: LUXURY_EASE }}
+            transition={{ duration: 0.65, delay: 0.14, ease: LUXURY_EASE }}
           >
             <span className="tp-hero__gold-line" aria-hidden="true" />
             <span className="tp-hero__brand">{t.eyebrow}</span>
           </motion.div>
 
           <motion.p
-            className="tp-hero__quote"
-            initial={{ opacity: 0, y: 16 }}
+            className="tp-hero__quote tp-hero__quote--shimmer"
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
+            transition={{ duration: 0.7, delay: 0.24, ease: LUXURY_EASE }}
           >
             {t.quote}
           </motion.p>
 
           <h1 className="tp-hero__title">
-            <span className="tp-hero__title-mask">
-              <motion.span
-                className="tp-hero__title-line"
-                initial={{ y: '108%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ duration: 0.88, delay: 0.38, ease: LUXURY_EASE }}
-              >
-                {t.titleLine1}
-              </motion.span>
+            <span className="tp-hero__title-line">
+              {line1Words.map((word, idx) => (
+                <span key={`${lang}-l1-${idx}-${word}`} className="tp-hero__word-slot">
+                  <motion.span
+                    className="tp-hero__word"
+                    initial={
+                      prefersReduced
+                        ? { opacity: 1, y: 0, filter: 'blur(0px)' }
+                        : { opacity: 0, y: 18, filter: 'blur(6px)' }
+                    }
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    transition={
+                      prefersReduced
+                        ? { duration: 0.01 }
+                        : { duration: 0.58, delay: 0.28 + idx * 0.085, ease: LUXURY_EASE }
+                    }
+                  >
+                    {word}
+                  </motion.span>
+                  {idx < line1Words.length - 1 ? ' ' : ''}
+                </span>
+              ))}
             </span>
-            <span className="tp-hero__title-mask">
-              <motion.span
-                className="tp-hero__title-accent"
-                initial={{ y: '108%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ duration: 0.92, delay: 0.5, ease: LUXURY_EASE }}
-              >
-                {t.titleLine2}
-              </motion.span>
+
+            <span className="tp-hero__title-accent">
+              {line2Words.map((word, idx) => (
+                <span key={`${lang}-l2-${idx}-${word}`} className="tp-hero__word-slot">
+                  <motion.span
+                    className="tp-hero__word tp-hero__word--accent"
+                    initial={
+                      prefersReduced
+                        ? { opacity: 1, y: 0, filter: 'blur(0px)' }
+                        : { opacity: 0, y: 18, filter: 'blur(6px)' }
+                    }
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    transition={
+                      prefersReduced
+                        ? { duration: 0.01 }
+                        : {
+                            duration: 0.62,
+                            delay: 0.28 + (line1Words.length + idx) * 0.09,
+                            ease: LUXURY_EASE,
+                          }
+                    }
+                  >
+                    {word}
+                  </motion.span>
+                  {idx < line2Words.length - 1 ? ' ' : ''}
+                </span>
+              ))}
             </span>
           </h1>
 
           <motion.p
             className="tp-hero__desc"
-            initial={{ opacity: 0, y: 18 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.62, ease: LUXURY_EASE }}
+            transition={{ duration: 0.72, delay: 0.62, ease: LUXURY_EASE }}
           >
             {t.description}
           </motion.p>
 
           <motion.div
             className="tp-hero__actions"
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.72, ease: LUXURY_EASE }}
+            transition={{ duration: 0.72, delay: 0.72, ease: LUXURY_EASE }}
           >
             <Button
               href={whatsappUrl}
@@ -194,7 +256,7 @@ export default function Hero() {
         </div>
 
         <div className="tp-hero__visual">
-          <CameraLens3D lang={lang} />
+          <CameraLens3D lang={lang} pointerX={smoothX} pointerY={smoothY} />
         </div>
       </motion.div>
 
@@ -205,7 +267,7 @@ export default function Hero() {
           href="#about"
           className="tp-hero__scroll"
           aria-label={t.scroll}
-          initial={{ opacity: 0 }}
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.0, duration: 0.8 }}
         >

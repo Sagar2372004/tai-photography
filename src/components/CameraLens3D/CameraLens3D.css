@@ -8,9 +8,17 @@
   perspective: 1100px;
 }
 
+.tp-lens-parallax-wrap {
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
 .tp-lens-rig {
   position: relative;
-  width: 62%;
+  width: 100%;
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
@@ -62,6 +70,15 @@
   box-shadow: 0 0 24px rgba(212, 175, 55, 0.14);
   transform: translateZ(24px);
   animation: lensRingSpin 36s linear infinite;
+}
+
+.tp-lens-aperture-svg {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.35));
 }
 
 .tp-lens-barrel--mid {
@@ -144,19 +161,35 @@
   transform: rotate(-28deg);
 }
 
-/* Floating 3D Real Poster Photography Frames */
+/* Orbiting 3D Photography Frames */
 .tp-float-frame {
   position: absolute;
   z-index: 3;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.tp-float-frame.is-hovered {
+  z-index: 10;
+}
+
+.tp-float-frame__orbit {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.3rem;
+  transform: translateZ(var(--card-z, 0px)) scale(var(--card-scale, 1));
+  transition: transform 0.32s var(--ease-luxury);
+}
+
+.tp-float-frame.is-hovered .tp-float-frame__orbit {
+  transform: translateZ(calc(var(--card-z, 0px) + 26px)) translateY(-7px) scale(calc(var(--card-scale, 1) * 1.08));
 }
 
 .tp-float-frame__inner {
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.28s var(--ease-luxury), box-shadow 0.28s var(--ease-luxury);
 }
 
 .tp-float-frame--diamond .tp-float-frame__inner {
@@ -181,6 +214,11 @@
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.78), 0 0 18px rgba(212, 175, 55, 0.16);
 }
 
+.tp-float-frame.is-hovered .tp-float-frame__inner {
+  border-color: var(--gold-champagne);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.88), 0 0 28px rgba(212, 175, 55, 0.38);
+}
+
 .tp-float-frame--card img {
   width: 100%;
   height: 100%;
@@ -197,50 +235,40 @@
   font-size: 0.65rem;
   font-weight: 500;
   white-space: nowrap;
+  transition:
+    border-color 0.28s var(--ease-luxury),
+    box-shadow 0.28s var(--ease-luxury),
+    color 0.28s var(--ease-luxury),
+    background-color 0.28s var(--ease-luxury);
+}
+
+.tp-float-frame.is-hovered .tp-float-frame__tag {
+  border-color: var(--gold-primary);
+  background: rgba(20, 17, 10, 0.96);
+  color: #fff6dc;
+  box-shadow:
+    0 0 18px rgba(212, 175, 55, 0.58),
+    inset 0 0 8px rgba(232, 213, 163, 0.25);
 }
 
 .tp-float-frame--top-left {
   top: 2%;
   left: 0;
-  animation: floatCardA 7s ease-in-out infinite;
 }
 
 .tp-float-frame--top-right {
   top: 4%;
   right: 2%;
-  animation: floatCardB 8s ease-in-out infinite;
 }
 
 .tp-float-frame--bottom-left {
   bottom: 4%;
   left: 2%;
-  animation: floatCardB 7.5s ease-in-out infinite;
 }
 
 .tp-float-frame--bottom-right {
   bottom: 2%;
   right: 0;
-  animation: floatCardA 8.5s ease-in-out infinite;
-}
-
-@keyframes floatCardA {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes floatCardB {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(7px);
-  }
 }
 
 @media (max-width: 1024px) {
@@ -256,6 +284,29 @@
   .tp-float-frame--card .tp-float-frame__inner {
     width: 70px;
     height: 90px;
+  }
+}
+
+@media (max-width: 767px) {
+  .tp-lens-stage {
+    perspective: none;
+  }
+
+  .tp-lens-parallax-wrap,
+  .tp-lens-rig,
+  .tp-lens-barrel,
+  .tp-float-frame {
+    transform-style: flat;
+  }
+
+  .tp-lens-rig,
+  .tp-lens-barrel--gold,
+  .tp-lens-blades {
+    animation: none;
+  }
+
+  .tp-float-frame__orbit {
+    transform: none;
   }
 }
 

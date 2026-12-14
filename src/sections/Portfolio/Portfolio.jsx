@@ -15,8 +15,10 @@ export default function Portfolio({ activeCategory = 'All', onCategoryChange }) 
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang].portfolio;
 
+  const sectionRef = useRef(null);
   const [viewMode, setViewMode] = useState('album');
-  const [isAlbumOpen, setIsAlbumOpen] = useState(false);
+  const [hasOpenedAlbum, setHasOpenedAlbum] = useState(false);
+  const [albumResetNonce, setAlbumResetNonce] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const closeButtonRef = useRef(null);
   const lastTriggerRef = useRef(null);
@@ -63,16 +65,9 @@ export default function Portfolio({ activeCategory = 'All', onCategoryChange }) 
   }, [filteredItems.length]);
 
   useEffect(() => {
-    const hasOverlay = selectedIndex !== null || isAlbumOpen;
-    if (!hasOverlay) return undefined;
+    if (selectedIndex === null) return undefined;
 
     document.body.style.overflow = 'hidden';
-
-    if (selectedIndex === null) {
-      return () => {
-        document.body.style.overflow = '';
-      };
-    }
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') closeLightbox();
@@ -89,12 +84,23 @@ export default function Portfolio({ activeCategory = 'All', onCategoryChange }) 
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selectedIndex, isAlbumOpen, closeLightbox, showPrev, showNext]);
+  }, [selectedIndex, closeLightbox, showPrev, showNext]);
+
+  const handleFirstAutoOpen = useCallback(() => {
+    setHasOpenedAlbum(true);
+  }, []);
 
   const handleCategorySelect = (categoryId) => {
     setSelectedIndex(null);
-    setIsAlbumOpen(false);
+    setAlbumResetNonce((n) => n + 1);
     onCategoryChange?.(categoryId);
+
+    if (viewMode === 'album' && sectionRef.current) {
+      const sectionTop = sectionRef.current.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > sectionTop + 24) {
+        window.scrollTo({ top: sectionTop, behavior: 'smooth' });
+      }
+    }
   };
 
   const viewLabels =
@@ -102,17 +108,17 @@ export default function Portfolio({ activeCategory = 'All', onCategoryChange }) 
       ? { album: 'फोटो अल्बम', grid: 'सर्व गॅलरी' }
       : { album: 'Photo Album', grid: 'Gallery Grid' };
 
-  return (
-    <section id="portfolio" className="section section--alt tp-portfolio" aria-labelledby="portfolio-heading">
-      <div className="container">
+  const headerAndFilters = (
+    <div className="tp-portfolio__top-controls">
+      <div className="tp-portfolio__top-row">
         <SectionHeading
           id="portfolio-heading"
           eyebrow={t.eyebrow}
           title={t.title}
-          description={t.description}
+          description={viewMode === 'album' ? undefined : t.description}
+          className="tp-portfolio__heading"
         />
 
-        {/* View Mode Switcher (3D Album vs Masonry Grid) */}
         <div className="tp-portfolio__mode-bar">
           <div className="tp-portfolio__mode-switch" role="group" aria-label="Gallery View Mode">
             <button
@@ -133,42 +139,58 @@ export default function Portfolio({ activeCategory = 'All', onCategoryChange }) 
             </button>
           </div>
         </div>
+      </div>
 
-        <div
-          className="tp-portfolio__filters"
-          role="tablist"
-          aria-label={t.eyebrow}
-        >
-          {GALLERY_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category.id;
-            return (
-              <button
-                key={category.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`tp-portfolio__filter-btn ${isActive ? 'is-active' : ''}`}
-                onClick={() => handleCategorySelect(category.id)}
-              >
-                <span>{category[lang]}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div
+        className="tp-portfolio__filters"
+        role="tablist"
+        aria-label={t.eyebrow}
+      >
+        {GALLERY_CATEGORIES.map((category) => {
+          const isActive = activeCategory === category.id;
+          return (
+            <button
+              key={category.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`tp-portfolio__filter-btn ${isActive ? 'is-active' : ''}`}
+              onClick={() => handleCategorySelect(category.id)}
+            >
+              <span>{category[lang]}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
-        {viewMode === 'album' ? (
-          <AlbumViewer
-            key={activeCategory}
-            items={filteredItems}
-            lang={lang}
-            categoryLabel={getCategoryLabel(activeCategory)}
-            isOpen={isAlbumOpen}
-            onOpenAlbum={() => setIsAlbumOpen(true)}
-            onCloseAlbum={() => setIsAlbumOpen(false)}
-            isLightboxOpen={selectedIndex !== null}
-            onOpenLightbox={openLightbox}
-          />
-        ) : (
+  return (
+    <section
+      ref={sectionRef}
+      id="portfolio"
+      className={`section section--alt tp-portfolio ${
+        viewMode === 'album' ? 'tp-portfolio--album' : ''
+      }`}
+      aria-labelledby="portfolio-heading"
+    >
+      {viewMode === 'album' ? (
+        <AlbumViewer
+          activeCategory={activeCategory}
+          items={filteredItems}
+          lang={lang}
+          categoryLabel={getCategoryLabel(activeCategory)}
+          hasOpenedOnce={hasOpenedAlbum}
+          onFirstAutoOpen={handleFirstAutoOpen}
+          resetNonce={albumResetNonce}
+          isLightboxOpen={selectedIndex !== null}
+          onOpenLightbox={openLightbox}
+          topSlot={headerAndFilters}
+        />
+      ) : (
+        <div className="container">
+          {headerAndFilters}
+
           <div className="tp-portfolio__masonry">
             <AnimatePresence mode="popLayout">
               {filteredItems.map((item, index) => {
@@ -232,8 +254,8 @@ export default function Portfolio({ activeCategory = 'All', onCategoryChange }) 
               })}
             </AnimatePresence>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Accessible 3D-Depth Lightbox Viewer */}
       <AnimatePresence>

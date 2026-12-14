@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taiphotography.example/sitemap.xml
+Sitemap: https://tai-photography.vercel.app/sitemap.xml

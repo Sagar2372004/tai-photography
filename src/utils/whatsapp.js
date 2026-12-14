@@ -1,9 +1,8 @@
 /**
  * Central WhatsApp Configuration & Booking Helper for TAI PHOTOGRAPHY.
- * Verified Phone: 7058901539 | Alternative Phone: 7218901539
+ * Verified Phone: 7218901539 | Alternative Phone: 7058901539
  */
-export const WHATSAPP_NUMBER = '917058901539';
-export const WHATSAPP_SECONDARY_NUMBER = '917218901539';
+export const WHATSAPP_NUMBER = '917218901539';
 
 export const WHATSAPP_DEFAULT_MESSAGES = {
   mr: 'नमस्कार गौरव पवार (ताई फोटोग्राफी), मला फोटोशूट बुकिंगबद्दल माहिती हवी आहे.',

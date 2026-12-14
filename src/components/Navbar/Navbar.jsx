@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import BrandLogo from '../BrandLogo/BrandLogo';
 import Button from '../Buttons/Button';
 import { useLanguage } from '../../context/useLanguage';
+import { STUDIO_INFO } from '../../data/studio';
 import { TRANSLATIONS } from '../../data/translations';
 import { buildWhatsAppUrl, WHATSAPP_DEFAULT_MESSAGES } from '../../utils/whatsapp';
 import { LUXURY_EASE } from '../../utils/animations';
@@ -22,7 +23,6 @@ export default function Navbar() {
     { id: 'about', label: t.nav.about },
     { id: 'services', label: t.nav.services },
     { id: 'portfolio', label: t.nav.portfolio },
-    { id: 'testimonials', label: t.nav.testimonials },
     { id: 'contact', label: t.nav.contact },
   ];
 
@@ -39,7 +39,7 @@ export default function Navbar() {
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
 
-    const sectionIds = ['home', 'about', 'services', 'portfolio', 'testimonials', 'contact'];
+    const sectionIds = ['home', 'about', 'services', 'portfolio', 'contact'];
     const observed = new Set();
 
     const observer = new IntersectionObserver(
@@ -244,7 +244,7 @@ export default function Navbar() {
                 {t.hero.whatsappBtn}
               </Button>
               <a
-                href="tel:+917058901539"
+                href={STUDIO_INFO.phonePrimaryHref}
                 className="tp-mobile-drawer__call-link"
                 onClick={() => setMobileOpen(false)}
               >
